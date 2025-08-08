@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 500px;
+      min-height: 400px;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      min-height: 400px;
+    }
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+    }
+    .subtitle {
+      margin: 0 0 20px 0;
+      opacity: 0.9;
+      font-size: 14px;
+    }
+    .settings {
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      box-sizing: border-box;
+    }
+    input::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .primary-btn {
+      background: white;
+      color: #667eea;
+      font-weight: bold;
+    }
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .secondary-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .secondary-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    #status {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 4px;
+      text-align: center;
+      display: none;
+    }
+    #status.show {
+      display: block;
+    }
+    #status.success {
+      background: rgba(76,175,80,0.2);
+      border: 1px solid rgba(76,175,80,0.5);
+    }
+    #status.error {
+      background: rgba(244,67,54,0.2);
+      border: 1px solid rgba(244,67,54,0.5);
+    }
+    #status.loading {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    #results {
+      display: none;
+      background: white;
+      color: #333;
+      margin: -20px;
+      margin-top: 20px;
+      padding: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    #results.show {
+      display: block;
+    }
+    .result-section {
+      margin-bottom: 20px;
+    }
+    .result-section h3 {
+      color: #667eea;
+      margin: 10px 0;
+    }
+    .concept-item, .course-item {
+      padding: 10px;
+      background: #f5f5f5;
+      margin: 5px 0;
+      border-radius: 4px;
+      border-left: 3px solid #667eea;
+    }
+    .course-link {
+      color: #667eea;
+      text-decoration: none;
+    }
+    .course-link:hover {
+      text-decoration: underline;
+    }
+    #debug {
+      background: rgba(0,0,0,0.2);
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: monospace;
+      max-height: 100px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Physics Course Recommender</h1>
+    <p class="subtitle">Analyze physics content → Get MIT courses</p>
+
+    <div class="settings">
+      <label>API URL:</label>
+      <input type="text" id="apiUrl" placeholder="https://yourusername.pythonanywhere.com/api">
+      <button id="saveSettings" class="secondary-btn">💾 Save Settings</button>
+    </div>
+
+    <button id="analyzePage" class="primary-btn">🔍 Analyze This Page</button>
+    <button id="analyzeSelection" class="secondary-btn">📝 Analyze Selected Text</button>
+    <button id="testApi" class="secondary-btn">🧪 Test API Connection</button>
+
+    <div id="status"></div>
+    <div id="debug"></div>
+    <div id="results"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
